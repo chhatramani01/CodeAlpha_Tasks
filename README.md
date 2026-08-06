@@ -18,4 +18,4 @@ This repository contains all the projects and assignments I completed during my 
   pip install -r requirements.txt
   streamlit run app.py
   ```   
-  
+  git push origin main
