@@ -5,6 +5,14 @@
 
 ## What I built
 
+![Object detection demo](screenshots/demo_detection.svg)
+
+*Demo 1 — detection on a sample photo: 4 people and 1 bus detected with confidence scores.*
+
+![Object tracking demo](screenshots/demo_tracking.svg)
+
+*Demo 2 — tracking in a video: each object keeps a stable ID (ID 1, ID 2, …) with a movement trail, and live counts are shown at the bottom.*
+
 This project detects objects in a webcam feed, a video file, or a single image, draws bounding boxes with labels, and **tracks each object across frames with a stable ID** (ID 1 person, ID 2 person, ID 3 bus…), including a movement trail behind each object. At the end it prints how many *unique* objects of each class it saw, and it can save the annotated video and a CSV log of every detection.
 
 ```bash

@@ -5,6 +5,10 @@
 
 ## What I built
 
+![TapToLink FAQ Chatbot demo](screenshots/demo.svg)
+
+*Demo: asking the bot "kati paisa lagcha card ko lagi?" (Romanized Nepali for "how much does the card cost?") and getting the price answer with the matched FAQ and confidence score.*
+
 For this task I did not want to make a chatbot on a random topic from the internet. I run a small service in Nepal called **TapToLink** (NFC digital business cards), and customers keep asking me the same questions on WhatsApp — *"price kati ho?"*, *"NFC nabhako phone ma chalcha?"*, *"free trial cha?"*. So I built this chatbot to answer those real questions.
 
 The bot has **24 frequently asked questions** about TapToLink (price, free trial, how the NFC card works, ordering, payment, WhatsApp store, etc.). When a user types a question in their own words, the bot finds the most similar FAQ and replies with that answer. It works in two ways:

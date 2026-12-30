@@ -70,8 +70,15 @@ def draw_detection(frame, det):
     x1, y1, x2, y2 = det.box
     cv2.rectangle(frame, (x1, y1), (x2, y2), (56, 56, 255), 2)
     label = f"{det.label} {det.confidence:.2f}"
-    cv2.putText(frame, label, (x1 + 3, max(15, y1 - 6)),
-                cv2.FONT_HERSHEY_SIMPLEX, 0.6, (56, 56, 255), 2)
+    # filled label background, plain red text was hard to read on
+    # busy photos (noticed in my demo screenshot)
+    (text_w, text_h), _ = cv2.getTextSize(
+        label, cv2.FONT_HERSHEY_SIMPLEX, 0.6, 2)
+    label_y = max(text_h + 8, y1)
+    cv2.rectangle(frame, (x1, label_y - text_h - 8),
+                  (x1 + text_w + 6, label_y), (56, 56, 255), -1)
+    cv2.putText(frame, label, (x1 + 3, label_y - 5),
+                cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 255, 255), 2)
 
 
 def parse_args():
@@ -194,7 +201,12 @@ def main():
 
             counts = Counter(t.label for t in tracks)
             summary = ", ".join(f"{k}: {v}" for k, v in sorted(counts.items()))
-            cv2.putText(frame, f"Frame {frame_no}  {summary}", (10, 25),
+            # summary at the bottom so it does not cover track labels
+            # at the top of the frame
+            cv2.rectangle(frame, (0, height - 38), (width, height),
+                          (0, 0, 0), -1)
+            cv2.putText(frame, f"Frame {frame_no}  {summary}",
+                        (10, height - 12),
                         cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 0), 2)
 
             if writer:

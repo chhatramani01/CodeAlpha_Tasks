@@ -5,6 +5,10 @@
 
 ## What I built
 
+![Language Translator demo](screenshots/demo.svg)
+
+*Demo: translating English text to Nepali with Auto Detect source.*
+
 A web app where you type text, choose the source and target language, and get the translation instantly. It supports **15 languages** — English, **Nepali, Hindi, Maithili, Bhojpuri**, Spanish, French, German, Chinese (Simplified), Japanese, Arabic, Russian, Portuguese, Italian and Korean — with auto-detection of the source language, a swap button, a copy button, text-to-speech for the translation, and a short history of your recent translations.
 
 I deliberately included Maithili and Bhojpuri along with Nepali and Hindi. I am from Nepal and these languages are spoken around me every day, but most translator demo projects only show European languages.

@@ -5,3 +5,5 @@ venv/
 .streamlit/
 .DS_Store
 *.log
+screenshots/*.png
+screenshots/*.jpg
