@@ -66,7 +66,7 @@ cd ../object-detection-tracking && python -m unittest discover tests  # 8 tests
 
 The FAQ chatbot also has an accuracy evaluation (`python evaluate.py` inside `faq-chatbot/`).
 
-## 🙏 About me
+## About me
 
 I am a Computer Engineering student at Kantipur Engineering College, Nepal. Along with this internship, I run TapToLink and I am building NyayaLM, a Nepali legal language model, as my major project. This internship was a good chance to practice the applied side of AI — APIs, NLP and computer vision — in small complete projects instead of only notebooks.
 
