@@ -1,65 +1,79 @@
-## 🌍 Language Translator – CodeAlpha Internship Project
+# 🌍 Language Translator
 
-> **Built as part of the CodeAlpha Internship -  Artificial Intelligence Track**
+**CodeAlpha Artificial Intelligence Internship · Task 1 (Language Translation Tool)**
+**By Chhatramani Yadav**
 
-A beautiful, interactive language translation tool powered by **Streamlit** and the **Google Translate API** (via `deep_translator`). Translate text between 15+ languages with a single click – including Nepali, Hindi, Maithili, Bhojpuri, and many more.
+## What I built
 
----
+A web app where you type text, choose the source and target language, and get the translation instantly. It supports **15 languages** — English, **Nepali, Hindi, Maithili, Bhojpuri**, Spanish, French, German, Chinese (Simplified), Japanese, Arabic, Russian, Portuguese, Italian and Korean — with auto-detection of the source language, a swap button, a copy button, text-to-speech for the translation, and a short history of your recent translations.
 
-## Features
+I deliberately included Maithili and Bhojpuri along with Nepali and Hindi. I am from Nepal and these languages are spoken around me every day, but most translator demo projects only show European languages.
 
-- **Auto‑detect** source language (or choose manually)
-- **15 languages** – English, Nepali, Hindi, Maithili, Bhojpuri, Spanish, French, German, Chinese, Japanese, Arabic, Russian, Portuguese, Italian, Korean
-- **Swap** source and target languages instantly
-- **Copy** translated text to clipboard
-- **Clean & responsive** UI with custom CSS gradients and animations
-- **Session state** preserves your text and selections across interactions
-- **Error handling** for network issues or invalid inputs
+## How it works
 
----
+- **UI — `app.py` (Streamlit):** Streamlit turns the Python script into a web app. Language dropdowns, text areas and buttons are Streamlit widgets; a little custom CSS keeps the clean look from my first version. Because Streamlit reruns the whole script on every click, the chosen languages, texts and history are kept in `st.session_state`.
+- **Translation logic — `translator.py`:** the actual work is separated from the UI so I can test it without a browser. Translation is done by **Google Translate** through the `deep_translator` library: I pass the source and target language codes (for example `en` → `ne`, or `auto` for detection) and get the translated text back.
+- **Language detection:** when the source is *Auto Detect*, the app also shows which language it detected, using the `langdetect` library locally (no extra API call).
+- **Text-to-speech:** the 🔊 button reads the translation aloud using `gTTS`. It does not support Maithili and Bhojpuri, so for those languages the app says so instead of failing.
+- **Copy button:** copies the translation in the visitor's browser using JavaScript (`navigator.clipboard`).
 
-## Code Concepts
+One honest note about the API: `deep_translator` uses Google's **free web translation endpoint**, not the paid Google Cloud Translation API. That means it needs an internet connection, and Google can rate-limit it if too many requests come from one IP address. I actually hit that rate limit while testing, so the app now shows a friendly *"Google Translate is rate-limiting requests right now, please wait a minute"* message instead of crashing with a stack trace. For a production app I would switch to the official Cloud Translation API with an API key.
 
-This project uses several important concepts that are common in AI‑powered web apps. Here’s what they do and why they’re used:
+## What I fixed in the updated version
 
-### 1. **Streamlit – The Web App Framework**
-Streamlit lets us turn Python scripts into interactive web apps without writing HTML/CSS/JavaScript. You simply define widgets (like dropdowns, text areas, buttons) and Streamlit handles the rendering and user interaction. It’s perfect for prototyping AI tools because you can focus on logic, not front‑end code.
+This project was my first CodeAlpha task, and I came back and improved it after finishing the other tasks. The bugs I found and fixed:
 
-### 2. **GoogleTranslator (from `deep_translator`)**
-This is a Python wrapper around Google’s free translation API. We give it the source language code (e.g., `'en'` for English) and the target language code (e.g., `'ne'` for Nepali), then call `.translate(text)`. It sends a request to Google’s servers and returns the translated string. The `'auto'` source tells Google to detect the language automatically.
+1. **Copy button copied on the wrong machine.** My first version used `pyperclip`, which copies to the clipboard of the computer *running* Streamlit. That worked on my own laptop but would do nothing for a visitor if the app were deployed. Now copying happens in the visitor's browser.
+2. **"Detected: Auto (detected)" told the user nothing.** Now the app really detects and shows the language name.
+3. **Swap only swapped the dropdowns, not the texts.** Translating back and forth meant retyping. Now both swap together.
+4. **Long text failed.** The free endpoint rejects very long input in one request, so long text is now split into chunks at sentence boundaries, translated piece by piece, and joined back.
+5. **Translated text was inserted into HTML without escaping.** If the translation contained something like `<b>`, the browser would render it as formatting instead of showing the text. It is now escaped with `html.escape`.
+6. **Added the optional features from the task description:** text-to-speech, plus character count and a recent-translations history.
 
-### 3. **Session State (`st.session_state`)**
-Streamlit re‑runs the entire script every time a user interacts with a widget (like clicking a button). To preserve data (e.g., the translated text, the chosen languages) across these re‑runs, we use `st.session_state`. It acts like a persistent dictionary that keeps values alive during the user’s session. This is essential for features like swapping languages without losing the input text.
+## Project structure
 
-### 4. **Event Handling (Button Clicks)**
-When the user clicks the **Translate** button, we check if the input is not empty, then call the translator. The result is stored in `session_state` and displayed on the screen. The **Swap** button swaps the source and target languages (if the source is not “Auto Detect”) and triggers a rerun to update the UI.
+```
+language-translator/
+├── app.py               # Streamlit interface
+├── translator.py        # translation, detection, chunking, text-to-speech
+├── tests/
+│   └── test_translator.py
+└── requirements.txt
+```
 
-### 5. **Custom CSS for Beautiful UI**
-Streamlit allows embedding raw CSS using `st.markdown()` with the `unsafe_allow_html=True` flag. We defined a gradient background, rounded boxes, hover effects, and responsive layouts to make the tool look polished and professional – without needing a separate CSS file.
+## How to run
 
-### 6. **Clipboard Integration with `pyperclip`**
-The **Copy** button uses the `pyperclip` library to copy the translated text to the system clipboard. This is a simple user convenience that makes the tool more practical.
+```bash
+git clone https://github.com/chhatramani01/CodeAlpha_Tasks.git
+cd CodeAlpha_Tasks/language-translator
 
----
+python -m venv venv
+source venv/bin/activate        # Windows: venv\Scripts\activate
+pip install -r requirements.txt
 
-## 🚀 How to Run the Project
+streamlit run app.py
+```
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/chhatramani01/language-translator.git
-   cd language-translator
-    ```
-2. **Create a virtual environment**
-   ```bash
-   python -m venv venv
-   source venv/bin/activate  # On Windows: venv\Scripts\activate
-   ```
+Then open the local URL Streamlit prints (usually http://localhost:8501), type something like *"Hello, how are you?"*, keep the target as Nepali, and press **Translate**.
 
-3. **Install dependencies**
-   ```bash  
-   pip install -r requirements.txt
-   ```
-4. **Run the Streamlit app**
-   ```bash
-   streamlit run app.py
-   ```  
+## How I tested it
+
+The logic in `translator.py` has unit tests that run **without network**, using a fake translator — they check the chunking (no words lost, chunks under the limit), friendly errors for empty text and same-language selection, the rate-limit message, and language detection for English and Nepali text:
+
+```bash
+python -m unittest discover tests
+# Ran 9 tests ... OK
+```
+
+I also tested the Streamlit app itself (it loads, the dropdowns and buttons work, and when Google rate-limited my test requests the app showed the friendly error instead of crashing). Translation *quality* itself depends on Google Translate — for everyday sentences English ↔ Nepali/Hindi works well, but I would not trust it for legal or technical documents without a human checking.
+
+## Limitations and what I would improve next
+
+- Needs internet; the free endpoint can rate-limit (see above). The official Google Cloud Translation API or Microsoft Translator with a key would be the production choice.
+- Language detection can guess wrong on very short input (2–3 words), which is why the user can always select the source language manually.
+- Text-to-speech is not available for Maithili and Bhojpuri in gTTS.
+- Next improvements I have in mind: document/file translation, a pronunciation (romanization) line for Nepali/Hindi output, and saving history between sessions instead of only in memory.
+
+## What I learned
+
+This was my first time building a UI around an AI API, and the main lesson was how much of the work is *around* the API call: keeping state in Streamlit's rerun model, handling errors the API throws at you, chunking long input, and small things like copying to the right clipboard. The translation itself is one line; making it a tool someone can actually use is the rest of the file.

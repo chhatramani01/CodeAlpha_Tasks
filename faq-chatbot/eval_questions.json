@@ -1,0 +1,98 @@
+[
+  {
+    "expected": "How much does TapToLink cost?",
+    "query": "What is the price of the card?"
+  },
+  {
+    "expected": "How much does TapToLink cost?",
+    "query": "kati paisa lagcha card ko lagi?"
+  },
+  {
+    "expected": "Is there a free trial?",
+    "query": "Can I try it free before buying?"
+  },
+  {
+    "expected": "How does the NFC card work?",
+    "query": "How does tapping the card on a phone work?"
+  },
+  {
+    "expected": "What if the other person's phone does not support NFC?",
+    "query": "My customer phone has no NFC, then what?"
+  },
+  {
+    "expected": "How do I order a card?",
+    "query": "I want to buy a card, how to order?"
+  },
+  {
+    "expected": "Can I update my details later?",
+    "query": "Can I change my phone number later?"
+  },
+  {
+    "expected": "Do I need an app to use TapToLink?",
+    "query": "Do we need to install any app?"
+  },
+  {
+    "expected": "What is a WhatsApp store?",
+    "query": "Tell me about the WhatsApp shop feature"
+  },
+  {
+    "expected": "Where is TapToLink located?",
+    "query": "Where is your office located?"
+  },
+  {
+    "expected": "How can I contact TapToLink?",
+    "query": "Give me your contact number"
+  },
+  {
+    "expected": "How do I pay?",
+    "query": "Can I pay through eSewa?"
+  },
+  {
+    "expected": "Is my personal information safe?",
+    "query": "Is my personal data safe with you?"
+  },
+  {
+    "expected": "What happens after one year?",
+    "query": "What happens when the year finishes, renewal?"
+  },
+  {
+    "expected": "Can I get a card for my whole team?",
+    "query": "We need cards for our whole office team"
+  },
+  {
+    "expected": "Can the card have my own logo and design?",
+    "query": "Can you print my logo on the card?"
+  },
+  {
+    "expected": "Does it work outside Nepal?",
+    "query": "Will this work if I go abroad?"
+  },
+  {
+    "expected": "I lost my card. What should I do?",
+    "query": "I lost my card, can I get a new one?"
+  },
+  {
+    "expected": "Can I see a demo before ordering?",
+    "query": "Show me a demo profile"
+  },
+  {
+    "expected": "What information can I put on my profile?",
+    "query": "What details can I add in my profile?"
+  },
+  {
+    "expected": "Who can use TapToLink?",
+    "query": "Who should use this digital card?"
+  },
+  {
+    "expected": "How long does setup take?",
+    "query": "How long will setup and delivery take?"
+  },
+  {
+    "expected": "Can customers save my number from the profile?",
+    "query": "Can people save my contact in their phone?"
+  },
+  {
+    "expected": "What is TapToLink?",
+    "query": "What exactly is TapToLink service?"
+  }
+]

@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+venv/
+models/*.onnx
+outputs/
+*.mp4
+.DS_Store
